@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Gestión de Usuarios</h1>
+    </header>
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <ul class=flashes>
+            {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+
+        <a href="{{ url_for('crear_usuario_web') }}" class="button-link">Crear Nuevo Usuario</a>
+        <a href="{{ url_for('index') }}" class="button-link">Volver al inicio</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for usuario in usuarios %}
+                <tr>
+                    <td>{{ usuario['idusuario'] }}</td>
+                    <td>{{ usuario['nombre'] }}</td>
+                    <td>{{ usuario['mail'] }}</td>
+                    <td>
+                        <a href="{{ url_for('editar_usuario', idusuario=usuario['idusuario']) }}" class="button-link">Editar</a>
+                        <form action="{{ url_for('eliminar_usuario_web', idusuario=usuario['idusuario']) }}" method="post" class="button-form">
+                        <button type="submit" class="button-link delete">Eliminar</button>
+                    </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>
